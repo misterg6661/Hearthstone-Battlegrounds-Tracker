@@ -5,7 +5,7 @@
 
 
 **Frissítések:**
-  Alap projekt struktura feltöltve, javítani kell rossz feltöltés
+  Alap projekt struktura feltöltve, javítani kell rossz feltöltés ezért nem mergelem mainbe
 
 **Projekt célja:**
 > A szakdolgozat célja egy olyan Hs* Bg* tracker lefejleszése ami, minden csata elején egy overlayen kiírja, hogy mennyi esélyed van az adott kört megnyerni / elveszíteni / döntetlent játszani. Emelett az elérhető kártyák amik az adott lobby-ban benne vannak, ezek között lehessen filterezni több szürő szerint. A program kövesse le, minden permanens buffot, és tartsa számon ezeket az overlayen. Ezek a következőek lehetnek:
