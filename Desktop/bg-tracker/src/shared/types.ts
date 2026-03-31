@@ -1,1 +1,0 @@
-//BoardState, Minion, Player interfész
