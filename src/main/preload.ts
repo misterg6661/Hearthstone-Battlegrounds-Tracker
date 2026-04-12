@@ -10,5 +10,8 @@ interface SimulationResult {
 contextBridge.exposeInMainWorld('electronAPI', {
     onSimulationResult: (callback: (data: SimulationResult) => void) => {
         ipcRenderer.on('simulation-result', (_event, data) => callback(data))
-    }
+    },
+        setIgnoreMouseEvents: (ignore: boolean) =>
+            ipcRenderer.send('set-ignore-mouse-events', ignore),
+    getBgCards: () => ipcRenderer.invoke('get-bg-cards')
 })

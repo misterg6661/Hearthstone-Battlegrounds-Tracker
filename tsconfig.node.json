@@ -4,16 +4,19 @@
     "module": "CommonJS",
     "moduleResolution": "node",
     "outDir": "dist/main",
-    "rootDir": "src/main",
+    "rootDir": ".",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "resolveJsonModule": true
   },
   "include": [
     "src/main/index.ts",
     "src/main/preload.ts",
     "src/main/logParser/**/*",
-    "src/main/simulator/**/*"
+    "src/main/simulator/**/*",
+    "src/main/cardFetcher.ts",
+    "shared/**/*"
   ],
   "exclude": [
     "src/main/renderer/**/*"

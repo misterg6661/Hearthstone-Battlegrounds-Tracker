@@ -1,26 +1,43 @@
 // electron belépés
-import { app, BrowserWindow } from 'electron'
+import {fetchBgCards} from './cardFetcher'
+import { app, BrowserWindow , screen, ipcMain} from 'electron'
 import path from 'path'
 
+let mainWindow: BrowserWindow
+
 function createWindow() {
-    const window = new BrowserWindow({
-        width: 1000,
-        height: 600,
+    const { width, height } = screen.getPrimaryDisplay().bounds;
+    console.log('createWindow called')
+    console.log(width, height)
+    mainWindow = new BrowserWindow({
+        width: width,
+        height: height,
+        x: 0,
+        y: 0,
+        transparent: true,
+        frame: false,
+        hasShadow: false,
+        backgroundColor: '#00000000',
+        skipTaskbar: true,
+        type: 'panel',
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
             nodeIntegration: false,
             contextIsolation: true,
         }
     })
-
-    if (process.env.NODE_ENV === 'development') {
-        window.loadURL('http://localhost:5173')
-    } else {
-        window.loadFile(path.join(__dirname, '../renderer/index.html'))
-    }
+    mainWindow.loadURL('http://localhost:5173')
+    mainWindow.setIgnoreMouseEvents(true, { forward: true })
 }
 
-// ezek kívül vannak a createWindow-on
+ipcMain.on('set-ignore-mouse-events', (_, ignore: boolean) => {
+    mainWindow.setIgnoreMouseEvents(ignore, { forward: true })
+})
+
+ipcMain.handle('get-bg-cards', async () => {
+    return await fetchBgCards()
+})
+
 app.whenReady().then(() => {
     createWindow()
 
