@@ -5,7 +5,7 @@
 
 
 **Frissítések:**
-  Alap projekt struktura feltöltve, javítani kell rossz feltöltés ezért nem mergelem mainbe
+  Ui kinézet, és card browser alapjai elkészítve, cardbrowser nincs szűrve még ezért hero-nevek is vannak benne.
 
 **Projekt célja:**
 > A szakdolgozat célja egy olyan Hs* Bg* tracker lefejleszése ami, minden csata elején egy overlayen kiírja, hogy mennyi esélyed van az adott kört megnyerni / elveszíteni / döntetlent játszani. Emelett az elérhető kártyák amik az adott lobby-ban benne vannak, ezek között lehessen filterezni több szürő szerint. A program kövesse le, minden permanens buffot, és tartsa számon ezeket az overlayen. Ezek a következőek lehetnek:
@@ -33,9 +33,9 @@
 **Ütemezés:**
  1. 2026 március: Tématerv leadása. ✅
  2. 2026 március-április: Megvalósítás kutatása, fejlesztői környezet
-    helyes felállítása git-repo létrehozása ⏰
+    helyes felállítása git-repo létrehozása ✅
  3. 2026 április: A játék következő nagy frissítésnél a fejlesztés
-    elkezdése, (Kb április közepéig várható pontos dátum még nincs)
+    elkezdése, (Kb április közepéig várható pontos dátum még nincs) ⏰
  4. 2026 május: A játék fejlesztése haladás nyomonkövetése Git-en,
     dokumentáció írása
  5. 2026 június: Megfelelő adatbázis felállítása és fejlesztése.
