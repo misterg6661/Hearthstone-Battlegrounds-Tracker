@@ -2,7 +2,7 @@
   "name": "bg-tracker",
   "private": true,
   "version": "0.0.0",
-  "main": "dist/main/index.js",
+  "main": "dist/main/src/main/index.js",
   "scripts": {
     "dev": "concurrently \"vite\" \"npx wait-on http://localhost:5173 && electron .\"",    "build": "tsc -b && vite build",
     "lint": "eslint .",
