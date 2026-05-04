@@ -17,7 +17,7 @@ async function getAccessToken(): Promise<string> {
 }
 
 async function fetchAllBgCards(token: string): Promise<any[]> {
-    const headers = { 'Authorization': `Bearer ${token}` }
+    const headers = { 'Authorization': `Bearer ${token}` } //500 kartya / oldal végén egy tömbe rakjuk
     const baseUrl = 'https://eu.api.blizzard.com/hearthstone/cards?gameMode=battlegrounds&locale=en_US&pageSize=500'
     const first = await fetch(`${baseUrl}&page=1`, { headers })
     const firstData = await first.json()
@@ -31,14 +31,15 @@ export async function fetchBgCards(): Promise<BgCard[]> {
     const token = await getAccessToken();
     const allCards = await fetchAllBgCards(token);
 
-    const spellList =
+    const spellList = //json fajl kiiras spellekhez (debug celbol)
         allCards.filter((c: any) => [5, 40, 42].includes(c.cardTypeId)).map((c: any) => ({ id: c.id, name: c.name }))
     fs.writeFileSync('spell-list.json', JSON.stringify(spellList, null, 2))
 
-    const minionList = allCards.filter((c: any) => c.cardTypeId === 4 && c.attack !== undefined).map((c: any) => ({ id: c.id, name: c.name }))
+    const minionList = //json fajl kiiras minionokhoz (debug celbol)
+        allCards.filter((c: any) => c.cardTypeId === 4 && c.attack !== undefined).map((c: any) => ({ id: c.id, name: c.name }))
     fs.writeFileSync('minion-list.json', JSON.stringify(minionList, null, 2))
 
-    const tieredIds = new Set(Object.keys(tiers as Record<string, number>).map(Number))
+    const tieredIds = new Set(Object.keys(tiers as Record<string, number>).map(Number)) //tiers.jsonből,
 
     const minions = allCards.filter((card: any) => card.cardTypeId === 4 &&
             card.attack !== undefined && tieredIds.has(card.id)).map((card: any) => ({
