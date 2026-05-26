@@ -1,41 +1,56 @@
-import {useState} from 'react'
+import { useState, useEffect } from 'react'
 
+interface SimulationResult {
+    winChance: number
+    lossChance: number
+    drawChance: number
+    avgDamage: number
+}
 function Overlay() {
-    const[isOpen, setIsOpen] = useState(true);
+    const [isOpen, setIsOpen] = useState(true)
+    const [sim, setSim] = useState<SimulationResult |
+        null>(null)
+
+    useEffect(() => {
+        window.electronAPI.onSimulationResult((data) => {setSim(data)
+        })
+    }, [])
 
     return (
         <div className="overlay">
             <div className={`combat-stats-wrapper ${isOpen ? '' : 'closed'}`}>
                 <div className="combat-stats">
+
                     <div className="lethal-damage-own">
-                        <span className="label">Lethal dmg</span>
-                        <span className="value">30%</span>
+                          <span className="label">Lethaldmg</span>
+                        <span className="value">–</span>
                     </div>
                     <div className="stat win">
                         <span className="label">Win</span>
-                        <span className="value">60%</span>
+                        <span className="value">{sim ? `${sim.winChance}%` : '–'}</span>
                     </div>
                     <div className="stat draw">
                         <span className="label">Draw</span>
-                        <span className="value">10%</span>
+                        <span className="value">{sim ? `${sim.drawChance}%` : '–'}</span>
                     </div>
                     <div className="stat loss">
                         <span className="label">Loss</span>
-                        <span className="value">30%</span>
+                        <span className="value">{sim ? `${sim.lossChance}%` : '–'}</span>
                     </div>
+
                     <div className="lethal-damage-enemy">
-                        <span className="label">Lethal dmg</span>
-                        <span className="value">70%</span>
+                        <span className="label">Lethaldmg</span>
+                        <span className="value">–</span>
                     </div>
                 </div>
             </div>
-            <div className="combat-label" onClick={() => setIsOpen(!isOpen)}
+            <div className="combat-label" onClick={() =>
+                setIsOpen(!isOpen)}
                  onMouseEnter={() => window.electronAPI.setIgnoreMouseEvents(false)}
                  onMouseLeave={() => window.electronAPI.setIgnoreMouseEvents(true)}
-            >
-                Combat
+            >Combat
             </div>
         </div>
     )
 }
-export default Overlay;
+export default Overlay

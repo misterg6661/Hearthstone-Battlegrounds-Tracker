@@ -1,4 +1,5 @@
 import type {BgCard} from "../../shared/types";
+import { BG_KEYWORD_IDS } from "../../shared/keywords";
 import tiers from '../../shared/tiers.json';
 import fs from 'fs';
 
@@ -23,7 +24,7 @@ async function fetchAllBgCards(token: string): Promise<any[]> {
     const firstData = await first.json()
     const pageCount = Math.ceil(firstData.cardCount / 500)
     const rest = await Promise.all(Array.from({ length: pageCount - 1 }, (_, i) =>
-            fetch(`${baseUrl}&page=${i + 2}`, { headers }).then(r => r.json())))
+        fetch(`${baseUrl}&page=${i + 2}`, { headers }).then(r => r.json())))
     return [firstData, ...rest].flatMap(d => d.cards)
 }
 
@@ -42,16 +43,18 @@ export async function fetchBgCards(): Promise<BgCard[]> {
     const tieredIds = new Set(Object.keys(tiers as Record<string, number>).map(Number)) //tiers.jsonből,
 
     const minions = allCards.filter((card: any) => card.cardTypeId === 4 &&
-            card.attack !== undefined && tieredIds.has(card.id)).map((card: any) => ({
-            id: card.id,
-            name: card.name,
-            attack: card.attack ?? 0,
-            health: card.health ?? 0,
-            imageUrl: card.battlegrounds?.image || card.image || card.cropImage || '',
-            tribe: card.minionTypeId?.toString() ?? 'none',
-            tier: (tiers as Record<string, number>)[card.id.toString()],
-            isSpell: false,
-        }))
+        card.attack !== undefined && tieredIds.has(card.id)).map((card: any) => ({
+        id: card.id,
+        name: card.name,
+        attack: card.attack ?? 0,
+        health: card.health ?? 0,
+        imageUrl: card.battlegrounds?.image || card.image || '',
+        cropUrl: card.cropImage || card.battlegrounds?.imageGold || card.battlegrounds?.image || card.image || '', //kivagott kep a kártya keresohoz
+        keywords: (card.keywordIds ?? []).map((id: number) => BG_KEYWORD_IDS[id]).filter(Boolean),
+        tribe: card.minionTypeId?.toString() ?? 'none',
+        tier: (tiers as Record<string, number>)[card.id.toString()],
+        isSpell: false,
+    }))
 
 
     const minionIds = new Set(minions.map(c => c.id))
@@ -62,7 +65,9 @@ export async function fetchBgCards(): Promise<BgCard[]> {
             name: card.name,
             attack: 0,
             health: 0,
-            imageUrl: card.battlegrounds?.image || card.image || card.cropImage || '',
+            imageUrl: card.battlegrounds?.image || card.image || '',
+            cropUrl: card.cropImage || card.battlegrounds?.image || card.image || '',
+            keywords: (card.keywordIds ?? []).map((id: number) => BG_KEYWORD_IDS[id]).filter(Boolean),
             tribe: 'none',
             tier: (tiers as Record<string, number>)[card.id.toString()],
             isSpell: true,
