@@ -2,6 +2,14 @@ import {fetchBgCards} from './cardFetcher'
 import { app, BrowserWindow , screen, ipcMain} from 'electron'
 import path from 'path'
 import { startLogParser } from './logparser/filewatcher'
+import type { Minion, SimulationResult } from '../../shared/types'
+let runSimulation: (a: Minion[], b: Minion[]) => SimulationResult
+try {
+    runSimulation = require('./simulator/index').runSimulation
+} catch {
+    runSimulation = () => ({ winChance: 0, lossChance: 0, drawChance: 0, avgDamage: 0 })
+}
+import { loadConfig } from './config'
 import fs from 'fs'
 
 let mainWindow: BrowserWindow
@@ -55,13 +63,37 @@ function getLatestLogPath(): string {
     return path.join(logsDir, latest, 'Power.log')
 }
 
+let prevPhase: 'shop' | 'combat' = 'shop'
+
 app.whenReady().then(async () => {
     createWindow()
     await fetchBgCards().catch(e => console.error('fetchBgCards error:', e))
+
     const logPath = getLatestLogPath()
     console.log('[LogParser] watching:', logPath)
-    // Az állapotváltozásokat IPC-n küldjük a renderernek
-    startLogParser(logPath, 'misterg661#2816', (state) => {mainWindow.webContents.send('combat-state', state)})
+
+    const config = loadConfig(logPath)
+    if (!config.battleTag) {
+        console.warn('[Config] BattleTag nem található!')
+    }
+
+    startLogParser(logPath, config.battleTag, (state) => {
+        mainWindow.webContents.send('combat-state', state)
+
+        if (state.phase === 'combat' && prevPhase === 'shop') {
+            const myBoard = [
+                { attack: 3, health: 5, taunt: false, divineShield: false, cleave: false, poisonous: false, venomous: false, reborn: false, windfury: false },
+                { attack: 2, health: 4, taunt: true,  divineShield: false, cleave: false, poisonous: false, venomous: false, reborn: false, windfury: false },
+            ]
+            const enemyBoard = [
+                { attack: 4, health: 3, taunt: false, divineShield: true,  cleave: false, poisonous: false, venomous: false, reborn: false, windfury: false },
+                { attack: 1, health: 6, taunt: false, divineShield: false, cleave: false, poisonous: false, venomous: false, reborn: false, windfury: false },
+            ]
+            const result = runSimulation(myBoard, enemyBoard)
+            mainWindow.webContents.send('simulation-result', result)
+        }
+        prevPhase = state.phase
+    })
 
     app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) {

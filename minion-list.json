@@ -224,6 +224,10 @@
     "name": "Drakkari Enchanter"
   },
   {
+    "id": 120708,
+    "name": "Dreaming Thornweaver"
+  },
+  {
     "id": 120104,
     "name": "Drustfallen Butcher"
   },
@@ -420,6 +424,10 @@
     "name": "Hog Watcher"
   },
   {
+    "id": 115674,
+    "name": "Holo Rover"
+  },
+  {
     "id": 113152,
     "name": "Hot-Air Surveyor"
   },
@@ -482,10 +490,6 @@
   {
     "id": 130075,
     "name": "Laboratory Assistant"
-  },
-  {
-    "id": 122650,
-    "name": "Lantern Lava"
   },
   {
     "id": 80747,
@@ -1014,6 +1018,10 @@
   {
     "id": 115581,
     "name": "Ultraviolet Ascendant"
+  },
+  {
+    "id": 101114,
+    "name": "Upbeat Frontdrake"
   },
   {
     "id": 109879,

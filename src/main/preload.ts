@@ -3,7 +3,7 @@ import { contextBridge, ipcRenderer } from 'electron'
 interface SimulationResult {
     winChance: number
     lossChance: number
-    tieChance: number
+    drawChance: number
     avgDamage: number
 }
 

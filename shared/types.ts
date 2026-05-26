@@ -1,9 +1,30 @@
+export interface Minion {
+    attack: number
+    health: number
+    taunt: boolean
+    divineShield: boolean
+    cleave: boolean
+    venomous: boolean
+    poisonous: boolean
+    reborn: boolean
+    windfury: boolean
+}
+
+export interface SimulationResult {
+    winChance: number
+    lossChance: number
+    drawChance: number
+    avgDamage: number
+}
+
 export interface BgCard{
     id: number,
     name: string,
     attack: number,
     health: number,
-    imageUrl: string,
+    imageUrl: string,   // full kep
+    cropUrl: string,    // cardbrowser csíkhoz kivagas
+    keywords: string[],
     tribe: string,
     tier: number,
     isSpell: boolean,

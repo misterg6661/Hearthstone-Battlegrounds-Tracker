@@ -1,0 +1,16 @@
+export const BG_KEYWORD_IDS: Record<number, string> = {
+    1: 'Taunt',
+    3: 'Divine Shield',
+    8: 'Battlecry',
+    11: 'Windfury',
+    12: 'Deathrattle',
+    21: 'Discover',
+    32: 'Poisonous',
+    66: 'Magnetic',
+    78: 'Reborn',
+    109: 'Blood Gem',
+    198: 'Avenge',
+    234: 'Spellcraft',
+    261: 'Venomous',
+    360: 'Rally',
+} // a keywordoknek is Id-juk van kiszedhetó apibol
