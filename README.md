@@ -1,55 +1,105 @@
-## Hearthstone Battlegrounds Tracker
+# BG Tracker
 
-> Kedves látogató! 
-> Eme repository a szakdolgozatomnak lett létrehozva ami, egy Hearthstone Battlegrounds tracker megvalósítása. Ide fogom feltölteni majd a forráskódokat, külön leírattal, miket használok, milyen technólógiákkal, és hogyan működik maga a program. Ebben a leírásban mindig jelezve lesz amikor egy új feltöltés történt.
+Valós idejű harcszimulátor és statisztika-overlay a Hearthstone Battlegrounds játékmódhoz.
+A szakdolgozat („Monte Carlo alapú harcszimuláció és valós idejű statisztikák megjelenítése
+a Hearthstone Battlegrounds játékmódhoz”, SZTE TTIK, 2026) elektronikus melléklete.
 
+Technológiák: Electron, React, TypeScript, Vite, Vitest.
+Támogatott rendszerek: Windows és macOS.
 
-**Frissítések:**
-  Ui kinézet, és card browser alapjai elkészítve, cardbrowser nincs szűrve még ezért hero-nevek is vannak benne update április 14-én élesedik szóval 15-én lehet kezdeni a lényegi munkát!!!.
+## Követelmények
 
-**Projekt célja:**
-> A szakdolgozat célja egy olyan Hs* Bg* tracker lefejleszése ami, minden csata elején egy overlayen kiírja, hogy mennyi esélyed van az adott kört megnyerni / elveszíteni / döntetlent játszani. Emelett az elérhető kártyák amik az adott lobby-ban benne vannak, ezek között lehessen filterezni több szürő szerint. A program kövesse le, minden permanens buffot, és tartsa számon ezeket az overlayen. Ezek a következőek lehetnek:
+- Node.js 20 vagy újabb. A tesztekhez és a méréshez ennyi elég.
 
- - Spell buff
- - Blood gem buff
- - Extra gold next turn
- - Free refresh avaliable 
+Az alkalmazás futtatásához ezen felül:
 
-> Későbbiekben ami már nem a szakdolgozathoz fog tartozni, a program nyilvánossá tétele a játékosok számára amit majd weboldalról lehet letölteni, és telepíteni még meg nem határozott ellenárért cserébe.
+- telepített Hearthstone (Battle.net kliens),
+- Blizzard API kulcs a kártyaadatok letöltéséhez (lásd lent).
 
- 
- **Megvalósítás:**
+## Telepítés
 
-> Az adatokat amivel dolgozni szeretnék egy [filename.log] fájlból fogom kiolvasni, ezt a Hs mindig akkor hozza létre amikor elindítjuk a játékot vagy akkor amikor az első meccsbe belépünk. Ebből a fájlból minden szükséges adatot ki tudunk olvasni, ezzel megadva a kódnak minden szükséges információt, hogy tudja futtatni a szimulációkat, és visszaadja a megfelelő százalékos esélyeket. Innen tudjuk kiolvasni, hogy melyik kártyák érhetőek el, milyen buffok történtek amik csak updatelik a számlálóinkat.
+```bash
+npm install
+```
 
-**Tech stack:**
- - Az Electron a main process log parsingolásához, és renderelés
-   feldolgozása az UI-hoz. 
- - Electron builder (installer generálás dmg & exe)
- - React & Typescript: UI komponensek megvalósítása
- - Vite: gyors buildelés és fejlesztői környezet
- - Stats adatbázis: a statisztikák mérésére adatbázis
+## Tesztek futtatása
 
-**Ütemezés:**
- 1. 2026 március: Tématerv leadása. ✅
- 2. 2026 március-április: Megvalósítás kutatása, fejlesztői környezet
-    helyes felállítása git-repo létrehozása ✅
- 3. 2026 április: A játék következő nagy frissítésnél a fejlesztés
-    elkezdése, (Kb április közepéig várható pontos dátum még nincs) ⏰
- 4. 2026 május: A játék fejlesztése haladás nyomonkövetése Git-en,
-    dokumentáció írása
- 5. 2026 június: Megfelelő adatbázis felállítása és fejlesztése.
- 6. 2026: júliús: Fejlesztés, tesztelések végrehajtása, program
-    működésének ellenőrzése
- 7. 2026: Szeptember: Fejlesztés, optimalizálás, bug/glitchek szűrése,
-    tesztek futtatása
- 8. 2026 október-december: Szakdolgozat megírása és leadása és esetleges
-    hibák javítása
+```bash
+npm test
+```
 
-**Rövidétések:***
-  - Heartstone = Hs
- - Battleground = Bg
- -  ✅ = kész
- - ⏰ = Jelenlegi rész amin dolgozom
+Az automatikus tesztek a `tests/` mappában vannak, és Hearthstone nélkül is lefutnak.
 
-	
+## A mérés megismétlése
+
+```bash
+npm run replay
+```
+
+A parancs a szakdolgozat 9. fejezetének eredményeit állítja elő. A rögzített harcok a
+`tools/replay/harcok.json.gz` fájlban vannak, így a méréshez nem kellenek az eredeti
+játéknaplók. A futás rögzített seeddel történik, ezért az eredmény minden gépen ugyanaz,
+csak a futási idő függ a hardvertől.
+
+## Az alkalmazás futtatása
+
+1. **Blizzard API kulcs.** A kártyaadatokat az alkalmazás a Blizzard hivatalos API-jából
+   tölti le. Kulcsot a https://develop.battle.net oldalon lehet létrehozni. A kulcsot
+   környezeti változóban kell megadni:
+
+   ```bash
+   BLIZZARD_CLIENT_ID=<SAJAT_ID>
+   BLIZZARD_CLIENT_SECRET=<SAJAT_SECRET>
+   ```
+
+   vagy az alkalmazás adatmappájában lévő `config.json` fájlban
+   (`blizzardClientId`, `blizzardClientSecret`). Az első letöltés után az adatok helyben
+   gyorsítótárba kerülnek.
+
+2. **Indítás fejlesztői módban:**
+
+   ```bash
+   npm run dev
+   ```
+
+3. **Telepítő készítése** (Windowson `.exe`, macOS-en `.dmg`):
+
+   ```bash
+   npm run dist
+   ```
+
+Az alkalmazás első indításakor beállítja a Hearthstone `log.config` fájlját, hogy a játék
+írja a `Power.log` naplót. Ha a Hearthstone ekkor már futott, újra kell indítani.
+
+## HearthMirror
+
+A lobbyban elérhető törzsek (tribe-ok) kiolvasásához az alkalmazás a HearthMirror könyvtárat
+használja. Ez külső, zárt forráskódú könyvtár, ezért nem része a mellékletnek. A build
+folyamat (`npm run build`, illetve `npm run dist`) automatikusan letölti a HearthSim
+nyilvános GitHub-kiadásaiból:
+
+- Windows: `native/windows/update-hearthmirror.ps1`
+- macOS: `native/macos/update-hearthmirror.sh`
+
+Ha a letöltés nem sikerül, az alkalmazás a telepített HDT, illetve HSTracker példányát
+használja, ennek hiányában a törzseket a bolt kínálatából állapítja meg.
+
+## Mappaszerkezet
+
+| Mappa | Tartalom |
+|---|---|
+| `src/main/` | főfolyamat: naplókövetés, entitáskövetés, szimulátor, adatbázis-szinkron |
+| `src/main/simulator/` | Monte Carlo harcszimulátor és a hatásregiszter |
+| `src/renderer/` | React felület (overlay, kártyaböngésző) |
+| `shared/` | a főfolyamat és a felület közös típusai és adatai |
+| `native/` | platformfüggő segédprogramok (HearthMirror-helper) |
+| `tests/` | automatikus tesztek |
+| `tools/replay/` | a mérést végző visszajátszó szkript és a rögzített harcok |
+
+## Figyelem: játékverzió
+
+Az alkalmazás a Hearthstone 36.6.0 és 37.0.2 közötti verzióihoz készült. A 2026. december 1-jén
+megjelent 37.2.0 és az újabb verziók megváltozott lapjait a hatásregiszter még nem követi.
+Az alkalmazás ezekkel is elindul és eredményt jelenít meg, de a becslések pontatlanok lehetnek.
+A tesztek és a mérés (`npm test`, `npm run replay`) erre nincsenek hatással, mert rögzített
+adatokon futnak.

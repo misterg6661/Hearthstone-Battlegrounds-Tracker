@@ -1,0 +1,116 @@
+.sr-panel {
+    position: fixed;
+    left: 16px;
+    top: 22vh;
+    width: 250px;
+    background: rgba(10, 6, 2, 0.88);
+    border: 1px solid #c89b3c;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(200, 155, 60, 0.35);
+    color: #f2e6c9;
+    font-size: 12px;
+    z-index: 40;
+}
+.sr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 12px 4px;
+    cursor: pointer;
+    user-select: none;
+}
+.sr-title {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #e8c372;
+}
+.sr-count {
+    font-size: 11px;
+    opacity: 0.7;
+}
+.sr-mmr {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 12px 8px;
+    border-bottom: 1px solid rgba(200, 155, 60, 0.35);
+}
+.sr-mmr-cell {
+    display: flex;
+    flex-direction: column;
+}
+.sr-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.65;
+}
+.sr-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+}
+.sr-total {
+    margin-left: auto;
+    font-size: 16px;
+    font-weight: 700;
+}
+.sr-games {
+    padding: 4px 0 6px;
+}
+.sr-game {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    cursor: default;
+}
+.sr-game--active {
+    background: rgba(200, 155, 60, 0.18);
+}
+.sr-hero {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(200, 155, 60, 0.6);
+    flex-shrink: 0;
+}
+.sr-hero--empty {
+    background: #2a2118;
+}
+.sr-hero-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sr-place {
+    font-size: 15px;
+    font-weight: 700;
+    width: 36px;
+    text-align: right;
+}
+.sr-delta {
+    width: 40px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.sr-good {
+    color: #4be04a;
+}
+.sr-bad {
+    color: #ff5a4a;
+}
+.sr-board {
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 0;
+    background: linear-gradient(180deg, rgba(38, 40, 44, 0.96) 0%, rgba(28, 30, 33, 0.96) 100%);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+    padding: 6px 22px 8px;
+    white-space: nowrap;
+    pointer-events: none;
+}
