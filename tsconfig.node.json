@@ -11,14 +11,7 @@
     "resolveJsonModule": true
   },
   "include": [
-    "src/main/index.ts",
-    "src/main/preload.ts",
-    "src/main/logParser/**/*",
-    "src/main/simulator/**/*",
-    "src/main/cardFetcher.ts",
+    "src/main/**/*",
     "shared/**/*"
-  ],
-  "exclude": [
-    "src/main/renderer/**/*"
   ]
 }

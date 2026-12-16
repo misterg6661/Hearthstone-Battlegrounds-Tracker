@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    background-color: transparent;
+}
+body {
+    background-color: transparent;
+    -webkit-app-region: no drag;
+
+    color: #ffffff;
+    font-family: 'Segoe UI ', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+.app{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+.overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+.combat-stats-wrapper {
+    overflow: hidden;
+    max-height: 200px;
+    transition: max-height 0.35s ease;
+    box-shadow: 0 0 12px rgba(200, 155, 60, 0.4);
+}
+.combat-stats-wrapper.closed {
+    max-height: 0;
+}
+.combat-stats-wrapper.closed .combat-stats {
+    transform: translateY(-100%);
+}
+.combat-stats{
+    display: flex;
+    gap: 24px;
+    background: rgba(10, 6, 2, 0.85);
+    border: 1px solid #c89b3c;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 28px;
+    transform: translateY(0);
+    transition: transform 0.35s ease;
+}
+.combat-label{
+    background: rgba(10, 6, 2, 0.85);
+    border: 1px solid #c89b3c;
+    border-radius: 0 0 8px 8px;
+    padding: 3px 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c89b3c;
+    /* a doboz a szöveghez igazodik */
+    min-width: 120px;
+    text-align: center;
+    white-space: nowrap;
+}
+.stat{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+.stat .label{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+.stat .value{
+    font-size: 20px;
+    font-weight: 700;
+    /* egyforma széles számjegyek: a tizedes értékek frissülésekor ne ugráljon a sor */
+    font-variant-numeric: tabular-nums;
+}
+#root {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.stat.win .value { color: white; }
+.stat.draw .value { color: white; }
+.stat.loss .value { color: white; }
+.lethal-damage-own .value { color: white; }
+.lethal-damage-enemy .value { color: white; }
+
+.stat.win .label { color: #4ade80; }
+.stat.loss .label { color: #f87171; }
+.stat.draw .label { color: #c89b3c; }
+.lethal-damage-own .label { color: #4ade80; }
+.lethal-damage-enemy .label { color: #f87171; }
+
+.lethal-damage-own,
+.lethal-damage-enemy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+
+
+/* Overlay: zöld (saját) / piros (ellenfél) */
+.stat.green .value {
+    color: #8fb98f;
+}
+.stat.red .value {
+    color: #d97a6c;
+}
+/* ld-hover open*/
+.overlay.suppressed {
+    visibility: hidden;
+}
+/* Info pillek */
+.info-pills {
+    position: fixed;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 6px;
+}
+.info-pill {
+    background: rgba(10, 6, 2, 0.85);
+    border: 1px solid #c89b3c;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #e8d9b0;
+    box-shadow: 0 0 8px rgba(200, 155, 60, 0.35);
+}
+.info-pill.gold-line {
+    color: #ffd75e;
+}
+.info-pill.shop-buff {
+    color: #8fb98f;
+}
+.info-pill.blood-gem {
+    color: #e08a9a;
+}
+.info-pill.spell-buff {
+    color: #9aa8e0;
+}
+.info-pill.free-refresh {
+    color: #7fd4d0;
+}
+.overlay-notice {
+    background: rgba(60, 30, 2, 0.92);
+    border: 1px solid #e0a03c;
+    padding: 6px 14px;
+    font-size: 11px;
+    color: #ffd75e;
+    text-align: center;
+    cursor: pointer;
+}
+.fetch-error {
+    background: rgba(80, 20, 10, 0.9);
+    border: 1px solid #c0503c;
+    border-radius: 6px;
+    color: #ffb0a0;
+    font-size: 11px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+}
+
+/* Combat felirat + calib*/
+.combat-label-row {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+}

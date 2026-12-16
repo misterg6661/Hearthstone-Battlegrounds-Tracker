@@ -1,5 +1,4 @@
-// A parser által ismert event tipusok
-export type ParsedEvent =
+export type ParsedEvent = //parser altal ismert tipusok brav
  | {type: 'SHOP_TURN_START'; turnNumber: number}
  | {type: 'COMBAT_TURN_START'; turnNumber: number}
  | {type: 'COMBAT_WIN'}
@@ -25,8 +24,13 @@ export function parseLine(line: string, myName: string): ParsedEvent | null {
     // A körszám a TURN értékéből: shopTurn = ceil(n/2), combatTurn = n/2
     if (tag === 'TURN' && entity === 'GameEntity') {
         const n = parseInt(value);
-        if (n % 2 === 1) return { type: 'SHOP_TURN_START', turnNumber: Math.ceil(n / 2) }
-        if (n % 2 === 0) return { type: 'COMBAT_TURN_START', turnNumber: n / 2 }}
+        if (n % 2 === 1) {
+            return {type: 'SHOP_TURN_START', turnNumber: Math.ceil(n / 2)}
+        }
+        if (n % 2 === 0) {
+            return {type: 'COMBAT_TURN_START', turnNumber: n / 2 }
+        }
+    }
 
     // A saját játékos nev alapjan szures
     if(entity !== myName) {return null}
@@ -39,8 +43,8 @@ export function parseLine(line: string, myName: string): ParsedEvent | null {
             return {type: 'COMBAT_LOSS', damage: dmg}
         }
     }
-    // PLAYSTATE LOST: jatek vege
-    if (tag === 'PLAYSTATE' && value === 'LOST'){
+    // PLAYSTATE LOST / WON: jatek vege (WON = elso hely; az utolso harc utan sincs shop-kor)
+    if (tag === 'PLAYSTATE' && (value === 'LOST' || value === 'WON')){
         return {type: 'GAME_OVER'}
     }
     return null;

@@ -10,9 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+release
 *.local
-
-src/main/simulator/
 
 # Editor directories and files
 .vscode/*
@@ -24,3 +23,7 @@ src/main/simulator/
 *.njsproj
 *.sln
 *.sw?
+
+# natív helper: gépfüggő codesign, build:native állítja elő
+native/macos/bgtribes
+
